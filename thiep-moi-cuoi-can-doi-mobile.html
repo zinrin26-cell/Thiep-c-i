@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241b1b">
+<title>Wedding Invitation | Thiệp Cưới</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+:root{--bg:#f6f0e8;--paper:#fffaf3;--ink:#302321;--muted:#8a756a;--wine:#702e3c;--gold:#b58b52;--line:#dfc9a7;--dark:#241b1b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',Arial,sans-serif;font-weight:300}button,input,textarea{font:inherit}button{cursor:pointer}
+.cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#211819,#49302d 55%,#201819);transition:opacity .9s,visibility .9s;overflow:hidden}
+.cover.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.cover:before,.cover:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #b58b5260;border-radius:50%;top:-170px;left:-140px}.cover:after{top:auto;left:auto;bottom:-190px;right:-140px}
+.cover-card{width:min(100%,420px);min-height:590px;padding:34px 27px;position:relative;text-align:center;color:#f8eddf;border:1px solid #c5a46e;outline:1px solid #c5a46e;outline-offset:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#49302cdd,#241b1bee),radial-gradient(ellipse at center,#6c4140,#241b1b)}
+.cover-kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#d9bb8a}.cover-monogram{width:100px;height:100px;border:1px solid #c5a46e;border-radius:50%;display:grid;place-items:center;margin:36px 0 22px;font:italic 42px 'Playfair Display';color:#e4c999}.cover-names{font:italic clamp(35px,10vw,47px) 'Playfair Display';line-height:1.2}.cover-date{margin:25px 0 32px;color:#e1cba9;letter-spacing:3px;font-size:12px}.open-btn{border:1px solid #d7b77e;color:#fff5e8;background:transparent;padding:14px 28px;letter-spacing:2px;text-transform:uppercase;font-size:10px;transition:.3s}.open-btn:hover{background:#c09a63;color:#211819}.cover-small{font-size:10px;letter-spacing:2px;color:#cbb7a2;margin-top:28px}
+.hero{min-height:760px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff8ee;background:linear-gradient(#1d171755,#1d171777),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:18px;border:1px solid #e3cda0aa;pointer-events:none}
+.hero-inner{position:relative;z-index:1;padding:90px 22px;max-width:850px;text-shadow:0 2px 18px #1a1010}
+.eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#e6d1a9}
+.hero h1{font:italic clamp(54px,11vw,100px)/1.1 'Playfair Display';font-weight:400;margin:30px 0 20px}
+.hero h1 span{display:block;font-size:.45em;margin:12px 0;color:#e8d1a6}
+.hero-date{font-size:12px;letter-spacing:4px;margin-top:32px}
+.scroll-mark{margin-top:60px;font-size:10px;letter-spacing:3px}
+.section{padding:90px 20px}.container{max-width:1050px;margin:auto}.center{text-align:center}.section-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}h2{font:italic clamp(34px,6vw,52px) 'Playfair Display';font-weight:400;color:var(--wine);margin:13px 0 20px}.intro{max-width:620px;margin:0 auto;color:var(--muted);font-size:13px;line-height:2}
+.ornament{display:flex;align-items:center;gap:15px;justify-content:center;color:var(--gold);margin:25px auto}.ornament:before,.ornament:after{content:"";width:65px;height:1px;background:var(--line)}
+.couple{background:var(--paper)}.couple-grid{display:grid;grid-template-columns:1fr 90px 1fr;gap:25px;align-items:center;margin-top:55px}.person{text-align:center}.portrait{height:420px;max-width:330px;margin:auto;overflow:hidden;background:#e8ddd0;position:relative}.portrait img{width:100%;height:100%;object-fit:cover;display:block}.portrait .placeholder{height:100%;display:grid;place-items:center;color:#a28b76;font:italic 22px 'Playfair Display';background:linear-gradient(145deg,#e9ded1,#d4c2ad)}.person h3{font:italic 34px 'Playfair Display';font-weight:400;color:var(--wine);margin:22px 0 8px}.person p{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}.amp{font:italic 48px 'Playfair Display';color:var(--gold);text-align:center}
+.family{font-size:12px;color:var(--muted);line-height:2;margin-top:8px}
+.story{background:#eee5da}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.story-photo{height:500px;background:#d7c5b4;overflow:hidden}.story-photo img{width:100%;height:100%;object-fit:cover}.story-copy{padding:15px 0}.story-copy p{font-size:13px;line-height:2.2;color:#79665b}
+.countdown{background:var(--dark);color:#f9f0e4}.countdown h2{color:#f4e5ce}.countdown .section-label{color:#c9a56f}.timer{display:flex;justify-content:center;gap:clamp(12px,4vw,45px);margin-top:40px}.timebox{min-width:62px}.timebox strong{display:block;font:clamp(34px,7vw,58px) 'Playfair Display';font-weight:400;color:#e2c493}.timebox span{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8b7a4}
+.events{background:var(--paper)}.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:45px}.event{border:1px solid var(--line);padding:38px 25px;text-align:center;background:#fffdf9}.event-icon{font-size:27px;color:var(--gold)}.event h3{font:italic 27px 'Playfair Display';font-weight:400;color:var(--wine);margin:15px 0}.event .when{font-size:12px;line-height:2;color:var(--muted)}.event .where{font-size:13px;line-height:2;margin:14px 0}.map-btn{display:inline-block;color:var(--wine);border-bottom:1px solid var(--gold);text-decoration:none;font-size:10px;letter-spacing:2px;padding:7px}
+.gallery{background:#eee5da}.gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:220px 220px;gap:12px;margin-top:45px}.gallery-grid img{width:100%;height:100%;object-fit:cover}.gallery-grid img:first-child{grid-row:span 2}
+.rsvp{background:var(--paper)}.rsvp-card{max-width:600px;margin:40px auto 0;padding:35px;border:1px solid var(--line);background:#fffdf9}.field{margin:0 0 16px;text-align:left}.field label{display:block;font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #e5d8c8;background:#fff;padding:12px;color:var(--ink);outline:none}.field textarea{min-height:85px;resize:vertical}.submit{background:var(--wine);color:white;border:0;padding:14px 22px;letter-spacing:2px;font-size:10px;width:100%}.rsvp-note{font-size:10px;color:#9b8b7d;line-height:1.7;margin-top:15px}
+.footer{padding:75px 20px;background:#241b1b;color:#e8d7bf;text-align:center}.footer .names{font:italic 42px 'Playfair Display';margin:15px}.footer p{font-size:10px;letter-spacing:3px;color:#bca78d}
+
+@media print{.cover{display:none!important}.section{padding:35px 15px}.hero{min-height:90vh}.rsvp{display:none}}
+
+/* Chuyển cảnh mở thiệp và hiệu ứng xuất hiện khi cuộn */
+.cover-card{transform-origin:center;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.cover.opening .cover-card{animation:cardOpen 1.15s cubic-bezier(.2,.8,.2,1) both}
+.cover.opening{opacity:0;visibility:hidden;transition:opacity 1s .65s,visibility 1s 1.65s}
+@keyframes cardOpen{0%{transform:scale(1) rotateX(0);opacity:1}45%{transform:scale(1.06) rotateX(8deg);opacity:1}100%{transform:scale(.88) translateY(-35px);opacity:0}}
+.reveal{opacity:0;transform:translateY(42px);filter:blur(4px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+.reveal.delay-1{transition-delay:.12s}.reveal.delay-2{transition-delay:.24s}.reveal.delay-3{transition-delay:.36s}
+.hero-inner{animation:heroArrive 1.3s .2s both}
+@keyframes heroArrive{from{opacity:0;transform:translateY(25px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+
+/* Tối ưu bố cục cho điện thoại và máy tính bảng */
+@media (max-width: 700px) {
+  html, body { width:100%; overflow-x:hidden; }
+  .section { padding:64px 18px; }
+  .container { width:100%; max-width:100%; }
+  .hero { min-height: min(820px, 100svh); }
+  .hero:after { inset:10px; }
+  .hero-inner { padding:75px 18px; }
+  .couple-grid { grid-template-columns:1fr; gap:24px; margin-top:38px; }
+  .amp { font-size:34px; line-height:1; }
+  .portrait { width:min(100%,320px); height:390px; }
+  .story-grid { grid-template-columns:1fr; gap:25px; }
+  .story-photo { height:330px; }
+  .story-copy { padding:0; }
+  .event-grid { grid-template-columns:1fr; gap:16px; }
+  .event { padding:30px 20px; }
+  .gallery-grid {
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:230px 185px;
+    gap:10px;
+    margin:32px auto 0;
+    align-items:stretch;
+  }
+  .gallery-grid img {
+    display:block;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    object-fit:cover;
+  }
+  .gallery-grid img:first-child {
+    grid-column:1 / -1;
+    grid-row:1;
+    height:230px;
+  }
+  .gallery-grid img:nth-child(2),
+  .gallery-grid img:nth-child(3) {
+    grid-row:2;
+    height:185px;
+  }
+  .gallery-grid img:last-child { display:block; }
+  .rsvp-card { width:100%; padding:24px 18px; }
+  .timer { gap:clamp(10px,4vw,22px); }
+  .timebox { min-width:52px; }
+  .footer { padding:60px 18px; }
+}
+@media (max-width:380px) {
+  .section { padding-left:14px; padding-right:14px; }
+  .gallery-grid { grid-template-rows:205px 160px; gap:8px; }
+  .gallery-grid img:first-child { height:205px; }
+  .gallery-grid img:nth-child(2), .gallery-grid img:nth-child(3) { height:160px; }
+  .hero h1 { font-size:52px; }
+  .timebox strong { font-size:32px; }
+}
+@media (min-width:701px) {
+  .gallery-grid { grid-template-columns:1.2fr .8fr .8fr; grid-template-rows:240px 240px; }
+  .gallery-grid img:first-child { grid-column:1; grid-row:1 / span 2; }
+}
+
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+ <div class="cover-card">
+  <div class="cover-kicker">The Wedding Of</div>
+  <div class="cover-monogram" id="monogram">H & T</div>
+  <div class="cover-names"><span id="coverBride">Kim Huệ</span><br><span style="font-size:25px;color:#d9bb8a">&</span><br><span id="coverGroom">Thế Tài</span></div>
+  <div class="cover-date" id="coverDate">09 · 01 · 2027</div>
+  <button class="open-btn" id="openInvite">Mở thiệp mời</button>
+  <div class="cover-small">TRÂN TRỌNG KÍNH MỜI</div>
+ </div>
+</div>
+
+<header class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">Together with our families</div>
+  <h1><span id="heroBride">Kim Huệ</span><span>&</span><span id="heroGroom">Thế Tài</span></h1>
+  <div class="eyebrow">Trân trọng kính mời bạn đến chung vui</div>
+  <div class="hero-date" id="heroDate">09 . 01 . 2027</div>
+  <div class="scroll-mark">KÉO XUỐNG ĐỂ KHÁM PHÁ ↓</div>
+ </div>
+</header>
+
+<section class="section couple">
+ <div class="container center">
+  <div class="section-label">Our lovely couple</div><h2>Cô dâu & Chú rể</h2>
+  <p class="intro">Hai trái tim, một hành trình. Chúng mình thật hạnh phúc khi được chia sẻ ngày đặc biệt này cùng những người thân yêu.</p>
+  <div class="ornament">❧ ❦ ❧</div>
+  <div class="couple-grid">
+   <div class="person">
+    <div class="portrait" id="bridePortrait">
+  <img src="anh-co-dau.jpg" alt="Cô dâu">
+</div>
+    <h3 id="brideName">Ngọc Anh</h3><p>The Bride</p>
+    <div class="family" id="brideFamily">Con ông: Nguyễn Văn A<br>Con bà: Trần Thị B</div>
+   </div>
+   <div class="amp">&</div>
+   <div class="person">
+    <div class="portrait" id="groomPortrait"><div class="placeholder">Ảnh chú rể</div></div>
+    <h3 id="groomName">Minh Quân</h3><p>The Groom</p>
+    <div class="family" id="groomFamily">Con ông: Lê Văn C<br>Con bà: Phạm Thị D</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section story">
+ <div class="container story-grid">
+  <div class="story-photo"><img id="storyImage" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85" alt="Ảnh cưới"></div>
+  <div class="story-copy">
+   <div class="section-label">A beautiful beginning</div><h2>Ngày chúng mình về chung một nhà</h2>
+   <div class="ornament" style="justify-content:flex-start">✦</div>
+   <p>Giữa muôn vàn cuộc gặp gỡ trong cuộc đời, chúng mình đã tìm thấy nhau. Từ hôm nay, hành trình phía trước sẽ có thêm một người đồng hành, cùng sẻ chia niềm vui, nỗi buồn và những ước mơ giản dị.</p>
+   <p>Chúng mình mong được đón bạn đến chứng kiến và chúc phúc cho khoảnh khắc đáng nhớ này.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section countdown center">
+ <div class="container">
+  <div class="section-label">Save the date</div><h2>Đếm ngược ngày hạnh phúc</h2>
+  <p class="intro" style="color:#c9b8a5">Một ngày đặc biệt đang đến gần...</p>
+  <div class="timer">
+   <div class="timebox"><strong id="days">00</strong><span>Ngày</span></div>
+   <div class="timebox"><strong id="hours">00</strong><span>Giờ</span></div>
+   <div class="timebox"><strong id="minutes">00</strong><span>Phút</span></div>
+   <div class="timebox"><strong id="seconds">00</strong><span>Giây</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section events">
+ <div class="container center">
+  <div class="section-label">Wedding celebration</div><h2>Trân trọng kính mời</h2>
+  <p class="intro">Sự hiện diện của bạn là niềm vui và vinh hạnh đối với gia đình chúng mình.</p>
+  <div class="event-grid">
+   <div class="event"><div class="event-icon">♧</div><h3>Lễ thành hôn</h3><div class="when" id="ceremonyTime">09:00 · Chủ Nhật<br>20 tháng 12, 2026</div><div class="where"><strong id="ceremonyPlace">Tư gia nhà trai</strong><br><span id="ceremonyAddress">Tuyên Quang, Việt Nam</span></div><a class="map-btn" id="ceremonyMap" target="_blank" rel="noopener">CHỈ ĐƯỜNG ↗</a></div>
+   <div class="event"><div class="event-icon">♡</div><h3>Tiệc mừng</h3><div class="when" id="partyTime">10:30 · Chủ Nhật<br>20 tháng 12, 2026</div><div class="where"><strong id="partyPlace">Trung tâm tiệc cưới Hoa Sen</strong><br><span id="partyAddress">Số 25, đường Hạnh Phúc, Tuyên Quang</span></div><a class="map-btn" id="partyMap" target="_blank" rel="noopener">CHỈ ĐƯỜNG ↗</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="section gallery">
+ <div class="container center">
+  <div class="section-label">Our memories</div><h2>Khoảnh khắc yêu thương</h2>
+  <p class="intro">Những khoảnh khắc nhỏ bé tạo nên câu chuyện tình yêu của chúng mình.</p>
+  <div class="gallery-grid">
+   <img id="gallery1" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="Kỷ niệm cưới">
+   <img id="gallery2" src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=85" alt="Kỷ niệm cưới">
+   <img id="gallery3" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85" alt="Kỷ niệm cưới">
+  </div>
+ </div>
+</section>
+
+<section class="section rsvp">
+ <div class="container center">
+  <div class="section-label">Kindly reply</div><h2>Xác nhận tham dự</h2>
+  <p class="intro">Hãy cho chúng mình biết bạn có thể đến chung vui nhé!</p>
+  <form class="rsvp-card" id="rsvpForm">
+   <div class="field"><label>HỌ VÀ TÊN</label><input id="guestName" required placeholder="Tên của bạn"></div>
+   <div class="field"><label>BẠN SẼ THAM DỰ CHỨ?</label><select id="attendance"><option value="Có, mình sẽ tham dự">Có, mình sẽ tham dự</option><option value="Rất tiếc, mình không thể tham dự">Rất tiếc, mình không thể tham dự</option></select></div>
+   <div class="field"><label>LỜI CHÚC GỬI ĐẾN CÔ DÂU CHÚ RỂ</label><textarea id="guestMessage" placeholder="Gửi lời chúc của bạn..."></textarea></div>
+   <button class="submit" type="submit">GỬI XÁC NHẬN</button>
+   <div class="rsvp-note">Thông tin xác nhận sẽ được mở trong ứng dụng nhắn tin của bạn để gửi đến cô dâu chú rể. Mẫu thiệp này không tự lưu dữ liệu lên máy chủ.</div>
+  </form>
+ </div>
+</section>
+
+<footer class="footer"><div class="section-label">Thank you</div><div class="names"><span id="footerBride">Ngọc Anh</span> & <span id="footerGroom">Minh Quân</span></div><p>MADE WITH LOVE · 20.12.2026</p><div style="font:italic 18px 'Playfair Display';margin-top:25px">Rất mong được đón tiếp!</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const weddingDate=new Date('2026-12-20T10:30:00');
+function prettyDate(d){return `${String(d.getDate()).padStart(2,'0')} . ${String(d.getMonth()+1).padStart(2,'0')} . ${d.getFullYear()}`}
+function tick(){
+ let diff=Math.max(0,weddingDate-Date.now());
+ const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));
+}
+tick();setInterval(tick,1000);
+
+$('openInvite').addEventListener('click',()=>{
+ const cover=$('cover');
+ cover.classList.add('opening');
+ document.body.classList.add('invite-opened');
+ setTimeout(()=>{cover.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});},1450);
+ petals();
+});
+
+function petals(){
+ for(let i=0;i<24;i++){
+  setTimeout(()=>{
+   const p=document.createElement('div');p.className='petal';p.textContent=['✿','❀','❁'][Math.floor(Math.random()*3)];
+   p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*16)+'px';
+   p.style.animationDuration=(5+Math.random()*6)+'s';document.body.appendChild(p);
+   setTimeout(()=>p.remove(),12000);
+  },i*160);
+ }
+}
+
+/* Các khối nội dung lần lượt hiện ra mượt mà khi khách cuộn trang */
+const revealTargets=document.querySelectorAll('.section .container, .footer .section-label, .footer .names, .footer p');
+revealTargets.forEach((el,i)=>{el.classList.add('reveal');if(i%4===1)el.classList.add('delay-1');if(i%4===2)el.classList.add('delay-2');if(i%4===3)el.classList.add('delay-3');});
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+ });
+},{threshold:.12});
+revealTargets.forEach(el=>observer.observe(el));
+
+$('rsvpForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('guestName').value.trim(),attendance=$('attendance').value,msg=$('guestMessage').value.trim();
+ const body=`Xác nhận tham dự tiệc cưới
+Họ tên: ${name}
+${attendance}
+Lời chúc: ${msg}`;
+ const link='mailto:?subject='+encodeURIComponent('Xác nhận tham dự tiệc cưới')+'&body='+encodeURIComponent(body);
+ window.location.href=link;
+});
+</script>
+</body>
+</html>
